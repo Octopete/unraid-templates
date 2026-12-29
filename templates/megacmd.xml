@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>MEGAcmd</Name>
+  <Repository>ghcr.io/octopete/megacmd:latest</Repository>
+  <Registry>https://github.com/Octopete/docker-megacmd/pkgs/container/megacmd</Registry>
+  <Network>bridge</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/Octopete/docker-megacmd/issues</Support>
+  <Project>https://mega.io/cmd</Project>
+  <ReadMe>https://github.com/Octopete/docker-megacmd#readme</ReadMe>
+  <Overview>Unofficial image of MEGAcmd, the command-line client for MEGA, together with GNU screen. Open the container's Console and download public MEGA links straight to your array with mega-get, optionally logged in to your MEGA account for your own transfer quota. Long downloads keep running in screen windows after you close the console.
+
+The console always runs as the user set by PUID/PGID (default nobody:users). MEGAcmd is compiled from source with small patches, so that downloaded files follow UMASK and are accessible over SMB. Not affiliated with MEGA.</Overview>
+  <Category>Downloaders: Tools:Utilities</Category>
+  <TemplateURL>https://raw.githubusercontent.com/Octopete/unraid-templates/main/templates/megacmd.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/Octopete/docker-megacmd/main/unraid/megacmd.png</Icon>
+  <Config Name="Downloads" Target="/downloads" Default="" Mode="rw" Description="Where mega-get stores files, for example /mnt/user/downloads/mega. The console starts in this folder." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Config" Target="/config" Default="/mnt/user/appdata/megacmd" Mode="rw" Description="MEGAcmd session (if you log in) and settings." Type="Path" Display="advanced" Required="true" Mask="false"/>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User ID that owns downloaded files (99 = nobody)." Type="Variable" Display="advanced" Required="true" Mask="false"/>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group ID that owns downloaded files (100 = users)." Type="Variable" Display="advanced" Required="true" Mask="false"/>
+  <Config Name="UMASK" Target="UMASK" Default="000" Mode="" Description="Permission mask for downloaded files and folders. 000 makes them readable and writable for every user (666/777), 002 for owner and group only." Type="Variable" Display="advanced" Required="true" Mask="false"/>
+</Container>
