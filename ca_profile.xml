@@ -1,5 +1,6 @@
 <?xml version="1.0"?>
 <CommunityApplications>
   <Profile>Hi, I'm Octopete. I'm an Unraid user sharing containers I built for my own server and think the community might find useful.</Profile>
+  <Icon>https://raw.githubusercontent.com/Octopete/docker-megacmd/main/unraid/megacmd.png</Icon>
   <WebPage>https://github.com/Octopete</WebPage>
 </CommunityApplications>
